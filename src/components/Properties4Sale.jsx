@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import PropertiesForSaleCart from "./PropertiesForSaleCart";
+import Separator from "./Separator";
 
 const Properties4Sale = () => {
   const [propertyForSaleData, setPropertyForSaleData] = useState([]);
@@ -8,15 +9,13 @@ const Properties4Sale = () => {
     fetch('data/propertiesForSale.json')
       .then(res => res.json())
       .then(data => setPropertyForSaleData(data))
-  })
-  
+  }, [])
+
   return (
-    <div className="flex flex-col text-center mt-[85px] mb-[60px] px-[370px]">
+    <div className="flex flex-col items-center text-center mt-[85px] mb-[60px] px-[370px]">
       <p className="home-section-title">Our Featured Properties For Sale and Rent</p>
       <h2 className="home-section-heading">Properties For Sale & Rent</h2>
-      <div className="mx-auto bg-black w-[50px] h-1 mb-[70px]">
-        <div className="bg-primaryColor w-1/2 h-full ml-auto" />
-      </div>
+      <Separator />
 
       <section className="flex flex-wrap justify-between gap-y-20">
         {

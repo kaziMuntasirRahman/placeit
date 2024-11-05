@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { BiLogoGmail } from "react-icons/bi";
 import { FaFacebookF, FaTwitter } from "react-icons/fa";
 import { FaEarthAmericas } from "react-icons/fa6";
+import Separator from "./Separator";
 
 const BestAgents = () => {
   const [agents, setAgents] = useState([]);
@@ -13,12 +14,10 @@ const BestAgents = () => {
   }, []);
 
   return (
-    <div className="flex flex-col text-center mt-[85px] mb-[60px] px-[370px]">
+    <div className="flex flex-col items-center text-center mt-[85px] mb-[60px] px-[370px]">
       <p className="home-section-title">Meet Our Agents</p>
       <h2 className="home-section-heading">Our Best Agents</h2>
-      <div className="mx-auto bg-black w-[50px] h-1 mb-[70px]">
-        <div className="bg-primaryColor w-1/2 h-full ml-auto" />
-      </div>
+      <Separator />
       <section className="flex justify-between w-full">
         {
           agents.map((agent) => (

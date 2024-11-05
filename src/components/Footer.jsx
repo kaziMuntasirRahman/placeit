@@ -12,8 +12,8 @@ const Footer = () => {
               to={link}
               key={index}
               className={`text-primaryColor hover:text-white transition-all duration-500 px-4 text-sm leading-none font-yantramanav ${index !== 0 && 'border-l-[1px] border-primaryColor'}`}
-            >{link.toUpperCase()}</Link>)
-        }
+            >{link.toUpperCase()}</Link>
+          )}
       </div>
     </div>
   );

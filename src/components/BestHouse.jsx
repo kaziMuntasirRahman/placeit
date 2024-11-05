@@ -1,6 +1,4 @@
-import src from "daisyui";
-import { key } from "localforage";
-import React from "react";
+import Separator from "./Separator";
 
 const BestHouse = () => {
   const houses = [
@@ -9,12 +7,10 @@ const BestHouse = () => {
     'images/best-houses/house-3.jpg']
 
   return (
-    <div className="flex flex-col text-center mt-[85px] mb-[60px] px-[370px]">
+    <div className="flex flex-col items-center text-center mt-[85px] mb-[60px] px-[370px]">
       <p className="home-section-title">We are offering the Best Real Estate</p>
       <h2 className="home-section-heading">Best House to Purchase</h2>
-      <div className="mx-auto bg-black w-[50px] h-1 mb-[70px]">
-        <div className="bg-primaryColor w-1/2 h-full ml-auto" />
-      </div>
+      <Separator />
       <div className="flex justify-between">
         {
           houses.map((house, index) =>

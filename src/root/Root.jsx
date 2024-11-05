@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 
 const Root = () => {
   return (
-    <div className="relative overflow-x-hidden">
+    <div className="overflow-x-hidden">
       <Navbar />
       <Outlet />
       <Footer />

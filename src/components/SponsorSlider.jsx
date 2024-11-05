@@ -33,7 +33,7 @@ const SponsorSlider = () => {
       >
         {
           images.map((image, index) =>
-            <SwiperSlide className='!border-none'>
+            <SwiperSlide className='!border-none' key={index}>
               <img src={image} />
             </SwiperSlide>
           )}

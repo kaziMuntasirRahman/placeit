@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Homes For Sale",
+    "description": "Here are the beautiful homes that are available for sale.",
+    "icon": "GiSpookyHouse"
+  },
+  {
+    "id": 2,
+    "title": "Homes For Rent",
+    "description": "Comfortable & Luxury homes are available for rent.",
+    "icon": "BsHouseLockFill"
+  },
+  {
+    "id": 3,
+    "title": "Homes For Mortgage",
+    "description": "Homes at the point of using normal distribution of letters.",
+    "icon": "GiGreenhouse"
+  },
+  {
+    "id": 4,
+    "title": "Matching Buyer",
+    "description": "Buyers of the Properties are available with us.",
+    "icon": "FaUsers"
+  },
+  {
+    "id": 5,
+    "title": "Price Analysis",
+    "description": "Buyers of the Properties are available with us.",
+    "icon": "FaChartLine"
+  },
+  {
+    "id": 6,
+    "title": "Homes On Lease",
+    "description": "Buyers of the Properties are available with us.",
+    "icon": "FaClipboardCheck" 
+  }
+]
