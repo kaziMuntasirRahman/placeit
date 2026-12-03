@@ -4,12 +4,32 @@ import Separator from "./Separator";
 
 const Properties4Sale = () => {
   const [propertyForSaleData, setPropertyForSaleData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [listingType, setListingType] = useState("All");
+  const [sortOrder, setSortOrder] = useState("default");
 
   useEffect(() => {
-    fetch('data/propertiesForSale.json')
+    fetch('data/PropertiesForSale.json')
       .then(res => res.json())
       .then(data => setPropertyForSaleData(data))
+      .finally(() => setIsLoading(false))
   }, [])
+
+  const visibleProperties = propertyForSaleData
+    .filter((property) => {
+      const query = searchQuery.trim().toLowerCase();
+      const matchesQuery = query === "" ||
+        property.title.toLowerCase().includes(query) ||
+        property.location.toLowerCase().includes(query);
+      const matchesType = listingType === "All" || property.saleOrRent === listingType;
+      return matchesQuery && matchesType;
+    })
+    .sort((a, b) => {
+      if (sortOrder === "price-asc") return a.price - b.price;
+      if (sortOrder === "price-desc") return b.price - a.price;
+      return 0;
+    });
 
   return (
     <div className="flex flex-col items-center text-center mt-[85px] mb-[60px] px-[370px]">
@@ -17,13 +37,72 @@ const Properties4Sale = () => {
       <h2 className="home-section-heading">Properties For Sale & Rent</h2>
       <Separator />
 
-      <section className="flex flex-wrap justify-between gap-y-20">
-        {
-          propertyForSaleData.map((property, index) =>
-            <PropertiesForSaleCart property={property} key={property.id} />
-          )
-        }
-      </section>
+      <div className="flex flex-wrap items-end justify-center gap-4 mb-10 w-full">
+        <label className="form-control w-[250px] text-start">
+          <div className="label">
+            <span className="label-text text-[#1a1d1f] text-xs font-bold mb-[5px]">SEARCH</span>
+          </div>
+          <input
+            type="text"
+            placeholder="Search by name or location"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="input w-full border border-gray-300 focus:border-primaryColor outline-none focus:outline-none rounded-none"
+          />
+        </label>
+
+        <label className="form-control w-[250px] text-start">
+          <div className="label">
+            <span className="label-text text-[#1a1d1f] text-xs font-bold mb-[5px]">LISTING TYPE</span>
+          </div>
+          <select
+            value={listingType}
+            onChange={(e) => setListingType(e.target.value)}
+            className="select w-full border border-gray-300 focus:border-primaryColor outline-none focus:outline-none rounded-none"
+          >
+            <option value="All">All</option>
+            <option value="Sale">For Sale</option>
+            <option value="Rent">For Rent</option>
+          </select>
+        </label>
+
+        <label className="form-control w-[250px] text-start">
+          <div className="label">
+            <span className="label-text text-[#1a1d1f] text-xs font-bold mb-[5px]">SORT BY PRICE</span>
+          </div>
+          <select
+            value={sortOrder}
+            onChange={(e) => setSortOrder(e.target.value)}
+            className="select w-full border border-gray-300 focus:border-primaryColor outline-none focus:outline-none rounded-none"
+          >
+            <option value="default">Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </label>
+      </div>
+
+      <p className="text-sm text-[#777777] font-yantramanav mb-6">
+        {isLoading
+          ? "Loading properties..."
+          : `Showing ${visibleProperties.length} of ${propertyForSaleData.length} properties`}
+      </p>
+
+      {isLoading ? (
+        <span className="loading loading-spinner loading-lg text-primaryColor"></span>
+      ) : visibleProperties.length === 0 ? (
+        <p className="text-[#777777] font-yantramanav py-10">
+          No properties match your search. Try a different keyword or listing type.
+        </p>
+      ) : (
+        <section className="flex flex-wrap justify-between gap-y-20">
+          {
+            visibleProperties.map((property) =>
+              <PropertiesForSaleCart property={property} key={property.id} />
+            )
+          }
+        </section>
+      )}
     </div>
   );
 };
