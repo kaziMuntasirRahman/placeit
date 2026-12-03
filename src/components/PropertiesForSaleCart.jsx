@@ -10,7 +10,7 @@ const PropertiesForSaleCart = ({property}) => {
   return (
     <div className="flex flex-col items-start w-[370px]">
       <div className="relative">
-        <img src={image} />
+        <img src={image} alt={title} loading="lazy" />
         <h3 className={`${badgeStyle} bg-[#71b100b3] rounded-ee-[25px] top-0 left-0`}>{saleOrRent}</h3>
         <h3 className={`${badgeStyle} bg-[#000000b3] rounded-ss-[10px] right-0 bottom-0`}>${price.toLocaleString()}</h3>
       </div>
