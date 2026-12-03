@@ -1,8 +1,36 @@
-# React + Vite
+# PlaceIt
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A real estate web app for browsing properties for sale and rent, built with React + Vite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Home page with image slider, property search form, featured properties, agents and sponsors
+- Properties for Sale & Rent section with search by name or location, Sale/Rent filter,
+  price sort (low to high / high to low), result count, loading spinner and an empty state
+- Property cards with photo, Sale/Rent badge, price, location, beds, baths, garage and area
+- Pages for About, Properties, Agents, Gallery and Blog
+- Firebase authentication: login, register and update profile
+
+## Tech Stack
+
+- React 18 + Vite
+- React Router
+- Tailwind CSS + daisyUI
+- Firebase
+- Swiper, SweetAlert2, React Icons
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+## Data
+
+Property, agent and search data live as JSON files under `public/data/`
+(`PropertiesForSale.json`, `bestAgents.json`, `SearchItems.json`, `NavLinks.json`).
+
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md).
