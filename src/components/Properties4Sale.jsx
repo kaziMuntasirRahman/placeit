@@ -8,6 +8,7 @@ const Properties4Sale = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [listingType, setListingType] = useState("All");
   const [sortOrder, setSortOrder] = useState("default");
+  const [minBedrooms, setMinBedrooms] = useState("0");
 
   useEffect(() => {
     fetch('data/PropertiesForSale.json')
@@ -23,13 +24,23 @@ const Properties4Sale = () => {
         property.title.toLowerCase().includes(query) ||
         property.location.toLowerCase().includes(query);
       const matchesType = listingType === "All" || property.saleOrRent === listingType;
-      return matchesQuery && matchesType;
+      const matchesBedrooms = Number(property.bedrooms) >= Number(minBedrooms);
+      return matchesQuery && matchesType && matchesBedrooms;
     })
     .sort((a, b) => {
       if (sortOrder === "price-asc") return a.price - b.price;
       if (sortOrder === "price-desc") return b.price - a.price;
       return 0;
     });
+
+  const hasActiveFilters = searchQuery !== "" || listingType !== "All" || sortOrder !== "default" || minBedrooms !== "0";
+
+  const clearFilters = () => {
+    setSearchQuery("");
+    setListingType("All");
+    setSortOrder("default");
+    setMinBedrooms("0");
+  };
 
   return (
     <div className="flex flex-col items-center text-center mt-[85px] mb-[60px] px-[370px]">
@@ -80,6 +91,33 @@ const Properties4Sale = () => {
             <option value="price-desc">Price: High to Low</option>
           </select>
         </label>
+
+        <label className="form-control w-[250px] text-start">
+          <div className="label">
+            <span className="label-text text-[#1a1d1f] text-xs font-bold mb-[5px]">MIN BEDROOMS</span>
+          </div>
+          <select
+            value={minBedrooms}
+            onChange={(e) => setMinBedrooms(e.target.value)}
+            className="select w-full border border-gray-300 focus:border-primaryColor outline-none focus:outline-none rounded-none"
+          >
+            <option value="0">Any</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+            <option value="4">4+</option>
+            <option value="5">5+</option>
+          </select>
+        </label>
+
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="btn rounded-none border border-gray-300 bg-white text-[#1a1d1f] hover:border-primaryColor hover:text-primaryColor"
+          >
+            Clear Filters
+          </button>
+        )}
       </div>
 
       <p className="text-sm text-[#777777] font-yantramanav mb-6">
