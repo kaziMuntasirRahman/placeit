@@ -9,6 +9,7 @@ const Properties4Sale = () => {
   const [listingType, setListingType] = useState("All");
   const [sortOrder, setSortOrder] = useState("default");
   const [minBedrooms, setMinBedrooms] = useState("0");
+  const [maxPrice, setMaxPrice] = useState("");
 
   useEffect(() => {
     fetch('data/PropertiesForSale.json')
@@ -25,7 +26,8 @@ const Properties4Sale = () => {
         property.location.toLowerCase().includes(query);
       const matchesType = listingType === "All" || property.saleOrRent === listingType;
       const matchesBedrooms = Number(property.bedrooms) >= Number(minBedrooms);
-      return matchesQuery && matchesType && matchesBedrooms;
+      const matchesPrice = maxPrice === "" || Number(property.price) <= Number(maxPrice);
+      return matchesQuery && matchesType && matchesBedrooms && matchesPrice;
     })
     .sort((a, b) => {
       if (sortOrder === "price-asc") return a.price - b.price;
@@ -33,13 +35,14 @@ const Properties4Sale = () => {
       return 0;
     });
 
-  const hasActiveFilters = searchQuery !== "" || listingType !== "All" || sortOrder !== "default" || minBedrooms !== "0";
+  const hasActiveFilters = searchQuery !== "" || listingType !== "All" || sortOrder !== "default" || minBedrooms !== "0" || maxPrice !== "";
 
   const clearFilters = () => {
     setSearchQuery("");
     setListingType("All");
     setSortOrder("default");
     setMinBedrooms("0");
+    setMaxPrice("");
   };
 
   return (
@@ -107,6 +110,20 @@ const Properties4Sale = () => {
             <option value="4">4+</option>
             <option value="5">5+</option>
           </select>
+        </label>
+
+        <label className="form-control w-[250px] text-start">
+          <div className="label">
+            <span className="label-text text-[#1a1d1f] text-xs font-bold mb-[5px]">MAX PRICE ($)</span>
+          </div>
+          <input
+            type="number"
+            min="0"
+            placeholder="Any price"
+            value={maxPrice}
+            onChange={(e) => setMaxPrice(e.target.value)}
+            className="input w-full border border-gray-300 focus:border-primaryColor outline-none focus:outline-none rounded-none"
+          />
         </label>
 
         {hasActiveFilters && (
