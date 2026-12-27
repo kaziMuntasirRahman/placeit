@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.3.0 — 2026-12-27
+
+### Added
+
+- Save Property button on property cards
+  (`src/components/PropertiesForSaleCart.jsx`). Saved property ids are kept in
+  `localStorage` under `placeit-saved-properties`, so a saved property stays
+  saved after a page reload; clicking again removes it.
+- Maximum-price filter in the Properties For Sale & Rent section
+  (`src/components/Properties4Sale.jsx`). Leaving it empty shows every price,
+  and Clear Filters resets it along with the other filters.
+
 ## v0.2.0 — 2026-12-18
 
 ### Added
